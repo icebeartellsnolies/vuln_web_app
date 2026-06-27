@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Vulnerable Web App</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1 class="app-title">Vulnerable Web App</h1>
+        <div class="logos">
+            <img src="/static/images/PUCIT_Logo.png" alt="PUCIT" width="54" height="54">
+            <img src="/static/images/blue-logo-scl2.png" alt="Blue Logo" width="54" height="54">
+            <img src="/static/images/excaliat-logo.png" alt="Excaliat" width="54" height="54">
+        </div>
+    </header>
+
+    <div class="auth-container">
+        <!-- Left decorative panel -->
+        <div class="auth-left">
+            <span class="badge-label">JOIN THE LAB</span>
+            <h2 class="welcome-heading">Create your security lab account.</h2>
+            <p class="left-description">
+                Spin up your personal playground for offensive security practice.
+                Discover how attackers exploit the same flaws defenders miss every
+                day — and learn to write code that holds up under pressure.
+            </p>
+            <ul class="feature-list">
+                <li>Practice with 8 real-world vulnerability classes</li>
+                <li>Hands-on exploitation in a contained lab</li>
+                <li>Read the vulnerable source code yourself</li>
+                <li>Build defensive muscle memory through attack</li>
+            </ul>
+        </div>
+
+        <!-- Right form panel -->
+        <div class="auth-right">
+            <div class="auth-form">
+                <h2 class="form-title">Create your account</h2>
+                <p class="form-subtitle">Register to access the security lab dashboard.</p>
+
+                <form id="signupForm" action="/signup" method="POST">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required autocomplete="email">
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="new-password">
+
+                    <label for="confirm_password">Confirm password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required autocomplete="new-password">
+                    <span id="passwordError" class="field-error"></span>
+
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                </form>
+
+                <p class="form-link">
+                    Already have an account? <a href="/login">Log in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            const errSpan = document.getElementById('passwordError');
+            errSpan.textContent = '';
+
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                errSpan.textContent = 'Passwords do not match.';
+            }
+        });
+    </script>
+</body>
+</html>

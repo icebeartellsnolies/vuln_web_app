@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Vulnerable Web App</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1 class="app-title">Vulnerable Web App</h1>
+        <div class="logos">
+            <img src="/static/images/PUCIT_Logo.png" alt="PUCIT" width="54" height="54">
+            <img src="/static/images/blue-logo-scl2.png" alt="Blue Logo" width="54" height="54">
+            <img src="/static/images/excaliat-logo.png" alt="Excaliat" width="54" height="54">
+        </div>
+    </header>
+
+    <div class="auth-container">
+        <!-- Left decorative panel -->
+        <div class="auth-left">
+            <span class="badge-label">SECURITY LAB</span>
+            <h2 class="welcome-heading">Welcome back, hacker.</h2>
+            <p class="left-description">
+                Step into a deliberately vulnerable lab built for hands-on learning.
+                Practice exploiting real OWASP Top 10 flaws in a safe, isolated
+                environment designed for education.
+            </p>
+            <ul class="feature-list">
+                <li>8 intentional vulnerabilities to discover</li>
+                <li>Real attack vectors, real consequences</li>
+                <li>Source code access for root cause analysis</li>
+                <li>Perfect for students and security researchers</li>
+            </ul>
+        </div>
+
+        <!-- Right form panel -->
+        <div class="auth-right">
+            <div class="auth-form">
+                <h2 class="form-title">Sign in to your account</h2>
+                <p class="form-subtitle">Enter your credentials to access the dashboard.</p>
+
+                <div id="errorMessage" class="error-message"></div>
+
+                <form id="loginForm">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+
+                <p class="form-link">
+                    Don't have an account? <a href="/signup">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const errorBox = document.getElementById('errorMessage');
+            errorBox.style.display = 'none';
+            errorBox.textContent = '';
+
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                if (data.success) {
+                    window.location.href = data.redirect;
+                } else {
+                    errorBox.textContent = data.error || 'Login failed';
+                    errorBox.style.display = 'block';
+                }
+            } catch (err) {
+                errorBox.textContent = 'Network error: ' + err.message;
+                errorBox.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

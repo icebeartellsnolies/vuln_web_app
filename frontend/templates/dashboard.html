@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Vulnerable Web App</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="dashboard">
+    <header>
+        <h1 class="app-title">Vulnerable Web App</h1>
+        <div class="logos">
+            <img src="/static/images/PUCIT_Logo.png" alt="PUCIT" width="54" height="54">
+            <img src="/static/images/blue-logo-scl2.png" alt="Blue Logo" width="54" height="54">
+            <img src="/static/images/excaliat-logo.png" alt="Excaliat" width="54" height="54">
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="hero-left">
+            <h2 class="hero-title">Security Vulnerability Lab</h2>
+            <p class="hero-subtitle">Find, exploit, and mitigate real-world web vulnerabilities.</p>
+        </div>
+        <div class="hero-right">
+            <span class="logged-in-as">Logged in as <strong>{{username}}</strong></span>
+            <a href="/logout" class="btn-logout">Logout</a>
+        </div>
+    </section>
+
+    <main class="content-area">
+        <!-- Mission card -->
+        <article class="mission-card">
+            <h3 class="section-title">Our Mission</h3>
+            <p>
+                This lab is a deliberately vulnerable web application built for
+                security education. It contains <strong>8 intentional flaws</strong>
+                drawn from the OWASP Top 10. Your job: find them, exploit them,
+                read the source, and understand how each one works — so you can
+                recognize and prevent them in real systems.
+            </p>
+        </article>
+
+        <!-- Vulnerabilities section -->
+        <section class="vulnerabilities-section">
+            <h4 class="section-header">VULNERABILITIES TO DISCOVER</h4>
+            <div class="vulnerability-grid">
+                <article class="vulnerability-card">
+                    <span class="tag tag-sqli">SQLi</span>
+                    <h5 class="card-title">SQL Injection</h5>
+                    <p>Bypass login authentication by injecting malicious SQL into the username field.</p>
+                </article>
+
+                <article class="vulnerability-card">
+                    <span class="tag tag-xss">XSS</span>
+                    <h5 class="card-title">Stored XSS</h5>
+                    <p>Persist JavaScript payloads in the database that execute every time the dashboard loads.</p>
+                </article>
+
+                <article class="vulnerability-card">
+                    <span class="tag tag-xss">XSS</span>
+                    <h5 class="card-title">Reflected XSS</h5>
+                    <p>Inject scripts via the search query parameter and watch them execute in your browser.</p>
+                </article>
+
+                <article class="vulnerability-card">
+                    <span class="tag tag-session">Session</span>
+                    <h5 class="card-title">Session Hijacking</h5>
+                    <p>Forge or replay session cookies thanks to a hardcoded weak signing secret.</p>
+                </article>
+
+                <article class="vulnerability-card">
+                    <span class="tag tag-crypto">Crypto</span>
+                    <h5 class="card-title">Weak Password Storage</h5>
+                    <p>Crack unsalted MD5 password hashes leaked from the database file.</p>
+                </article>
+
+                <article class="vulnerability-card">
+                    <span class="tag tag-exposed">Exposed</span>
+                    <h5 class="card-title">Exposed Database</h5>
+                    <p>Download the entire SQLite database without authentication at <code>/download/db</code>.</p>
+                </article>
+
+                <article class="vulnerability-card">
+                    <span class="tag tag-brute">Brute</span>
+                    <h5 class="card-title">No Rate Limiting</h5>
+                    <p>Run unlimited login attempts to brute force credentials — there is no throttling.</p>
+                </article>
+
+                <article class="vulnerability-card">
+                    <span class="tag tag-csrf">CSRF</span>
+                    <h5 class="card-title">Cross-Site Request Forgery</h5>
+                    <p>Force authenticated users to submit forms from external sites — no CSRF tokens in place.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Process steps -->
+        <section class="process-steps">
+            <article class="process-step">
+                <div class="process-badge">1</div>
+                <h5 class="card-title">Find</h5>
+                <p>Read the code. Spot the patterns. Identify which flaw lives where.</p>
+            </article>
+
+            <article class="process-step">
+                <div class="process-badge">2</div>
+                <h5 class="card-title">Exploit</h5>
+                <p>Craft a payload that triggers the flaw and see the impact for yourself.</p>
+            </article>
+
+            <article class="process-step">
+                <div class="process-badge">3</div>
+                <h5 class="card-title">Mitigate</h5>
+                <p>Learn the secure coding pattern that would prevent this class of attack.</p>
+            </article>
+        </section>
+    </main>
+</body>
+</html>
