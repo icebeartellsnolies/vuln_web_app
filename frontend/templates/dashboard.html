@@ -5,14 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | Vulnerable Web App</title>
     <link rel="stylesheet" href="/static/css/styles.css">
+    <script>
+    /* Dark mode boot — runs synchronously before paint */
+    (function () {
+        try {
+            var stored = localStorage.getItem("theme");
+            var theme;
+            if (stored === "light" || stored === "dark") {
+                theme = stored;
+            } else if (window.matchMedia
+                       && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+                theme = "dark";
+            } else {
+                theme = "light";
+            }
+            document.documentElement.setAttribute("data-theme", theme);
+            try { localStorage.setItem("theme", theme); } catch (_) {}
+        } catch (_) {
+            document.documentElement.setAttribute("data-theme", "light");
+        }
+    })();
+    </script>
 </head>
 <body class="dashboard">
     <header>
         <h1 class="app-title">Vulnerable Web App</h1>
-        <div class="logos">
-            <img src="/static/images/PUCIT_Logo.png" alt="PUCIT" width="54" height="54">
-            <img src="/static/images/blue-logo-scl2.png" alt="Blue Logo" width="54" height="54">
-            <img src="/static/images/excaliat-logo.png" alt="Excaliat" width="54" height="54">
+        <div class="header-right">
+            <button id="themeToggle" class="theme-toggle" type="button"
+                    aria-label="Switch to dark mode">
+                <span class="glyph" aria-hidden="true">🌙</span>
+            </button>
+            <div class="logos">
+                <img src="/static/images/PUCIT_Logo.png" alt="PUCIT" width="54" height="54">
+                <img src="/static/images/blue-logo-scl2.png" alt="Blue Logo" width="54" height="54">
+                <img src="/static/images/excaliat-logo.png" alt="Excaliat" width="54" height="54">
+            </div>
         </div>
     </header>
 
@@ -115,5 +142,44 @@
             </article>
         </section>
     </main>
+
+    <script>
+    /* Dark mode toggle handler */
+    (function () {
+        function applyTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            try { localStorage.setItem("theme", theme); } catch (_) {}
+            var buttons = document.querySelectorAll(".theme-toggle");
+            for (var i = 0; i < buttons.length; i++) {
+                var btn = buttons[i];
+                var glyph = btn.querySelector(".glyph");
+                if (theme === "dark") {
+                    btn.setAttribute("aria-label", "Switch to light mode");
+                    if (glyph) glyph.textContent = "☀️";
+                } else {
+                    btn.setAttribute("aria-label", "Switch to dark mode");
+                    if (glyph) glyph.textContent = "🌙";
+                }
+            }
+        }
+
+        function syncFromCurrent() {
+            var current = document.documentElement.getAttribute("data-theme") || "light";
+            applyTheme(current);
+        }
+
+        var btns = document.querySelectorAll(".theme-toggle");
+        for (var j = 0; j < btns.length; j++) {
+            btns[j].addEventListener("click", function () {
+                try {
+                    var current = document.documentElement.getAttribute("data-theme") || "light";
+                    var next = current === "dark" ? "light" : "dark";
+                    applyTheme(next);
+                } catch (_) {}
+            });
+        }
+
+        syncFromCurrent();
+    })();
 </body>
 </html>
